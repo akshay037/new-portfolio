@@ -15,7 +15,7 @@ const sendEmail = ({
         port: 587, // TLS port
         secure: false,
         auth: {
-          user: "ixwmchlsihsyzlho",
+          user: process.env.FROM_EMAIL,
           pass: process.env.EMAIL_PASS,
         },
       });
