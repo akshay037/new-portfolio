@@ -1,49 +1,57 @@
-const nodemailer = require("nodemailer")
+const nodemailer = require("nodemailer");
 
-const sendEmail = ({ to = process.env.FROM_EMAIL, message = "Enquiry about appointment", subject = "Enquiry", name, email }) => new Promise((resolve, reject) => {
-  try {
-    const mailer = nodemailer.createTransport({
-      service: "gmail",   // this is mail server providers name like yahoo redifmail
-      auth: {
-        user: process.env.FROM_EMAIL,
-        pass: process.env.EMAIL_PASS
-      },
-    })
+const sendEmail = ({
+  to = process.env.FROM_EMAIL,
+  message = "Enquiry about appointment",
+  subject = "Enquiry",
+  name,
+  email,
+}) =>
+  new Promise((resolve, reject) => {
+    try {
+      const mailer = nodemailer.createTransport({
+        service: "gmail", // this is mail server providers name like yahoo redifmail
+        host: "smtp.gmail.com",
+        port: 587, // TLS port
+        secure: false,
+        auth: {
+          user: process.env.FROM_EMAIL,
+          pass: process.env.EMAIL_PASS,
+        },
+      });
 
-    //     let selfResponseStyles = `<style>
-    //     div {
-    //         text-align: center;
-    //     }
-    //     img {
-    //         width: 700px; 
-    //         height: auto;
-    //     }
-    //     h2 {
-    //         font-size: 25px;
-    //     }
-    //     p {
-    //         font-size: 16px;
-    //     }
-    //     span {
-    //         font-size: 18px;
-    //         text-transform: uppercase;
-    //     }
-    // </style>`
-    //     const selfResponse = `<html><head>${selfResponseStyles}</head> 
-    //     <body>
-    //             <p>
-    //                 <span>${name}</span>
-    //                 <br>
-    //                 <span>${email}</span>
-    //                 <br />
-    //                 <span>${message}</span>
-    //                 <br />
-    //             </p>
-    //    </body></html>`
+      //     let selfResponseStyles = `<style>
+      //     div {
+      //         text-align: center;
+      //     }
+      //     img {
+      //         width: 700px;
+      //         height: auto;
+      //     }
+      //     h2 {
+      //         font-size: 25px;
+      //     }
+      //     p {
+      //         font-size: 16px;
+      //     }
+      //     span {
+      //         font-size: 18px;
+      //         text-transform: uppercase;
+      //     }
+      // </style>`
+      //     const selfResponse = `<html><head>${selfResponseStyles}</head>
+      //     <body>
+      //             <p>
+      //                 <span>${name}</span>
+      //                 <br>
+      //                 <span>${email}</span>
+      //                 <br />
+      //                 <span>${message}</span>
+      //                 <br />
+      //             </p>
+      //    </body></html>`
 
-
-
-    const htmlContent = `<html dir="ltr" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en"
+      const htmlContent = `<html dir="ltr" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en"
         style="font-family:arial, 'helvetica neue', helvetica, sans-serif">
       <head>
         <meta charset="UTF-8">
@@ -551,49 +559,48 @@ const sendEmail = ({ to = process.env.FROM_EMAIL, message = "Enquiry about appoi
         </div>
       </body>
       
-      </html>`
+      </html>`;
 
-    // mailer.sendMail({
-    //     to: process.env.FROM_EMAIL,
-    //     subject,
-    //     text: selfResponse,
-    //     from: process.env.FROM_EMAIL,
-    //     html: selfResponse
-    // }, (err) => {
-    //     if (err) {
-    //         console.log(err)
-    //         return reject(err)
-    //     } else {
-    //         console.log("Email send success")
-    //         return resolve("Email send success")
-    //     }
-    // })
-    mailer.sendMail({
-      to: email,
-      subject,
-      text: htmlContent,
-      from: process.env.FROM_EMAIL,
-      html: htmlContent
-    }, (err) => {
-      if (err) {
-        console.log(err)
-        return reject(err)
-      } else {
-        console.log("Email send success")
-        return resolve("Email send success")
-      }
-    })
-  } catch (error) {
-    console.log(error)
-    return reject(error.message)
-  }
-})
+      // mailer.sendMail({
+      //     to: process.env.FROM_EMAIL,
+      //     subject,
+      //     text: selfResponse,
+      //     from: process.env.FROM_EMAIL,
+      //     html: selfResponse
+      // }, (err) => {
+      //     if (err) {
+      //         console.log(err)
+      //         return reject(err)
+      //     } else {
+      //         console.log("Email send success")
+      //         return resolve("Email send success")
+      //     }
+      // })
+      mailer.sendMail(
+        {
+          to: email,
+          subject,
+          text: htmlContent,
+          from: process.env.FROM_EMAIL,
+          html: htmlContent,
+        },
+        (err) => {
+          if (err) {
+            console.log(err);
+            return reject(err);
+          } else {
+            console.log("Email send success");
+            return resolve("Email send success");
+          }
+        },
+      );
+    } catch (error) {
+      console.log(error);
+      return reject(error.message);
+    }
+  });
 
-module.exports = sendEmail
-
-
-
-
+module.exports = sendEmail;
 
 // to
 // form
