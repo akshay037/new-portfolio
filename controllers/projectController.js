@@ -128,26 +128,20 @@ exports.login = asyncHandler(async (req, res) => {
 });
 
 exports.contactUs = asyncHandler(async (req, res) => {
-  const { name, email, message } = req.body;
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
-    return res.status(400).json({
-      message: "Name, email, and message are required.",
+  const x = await sendEmail({
+    message: req.body.message,
+    email: req.body.email,
+    name: req.body.name,
+  });
+  if (x) {
+    res.status(200).json({ message: "Email send success" });
+    await User.create({
+      message: req.body.message,
+      email: req.body.email,
+      name: req.body.name,
     });
-  }
-  try {
-    await sendEmail({
-      message,
-      email,
-      name,
-      subject: "Thank you for reaching out",
-    });
-    await User.create({ message, email, name });
-    return res.status(200).json({ message: "Email send success" });
-  } catch (err) {
-    console.error("contactUs mail error:", err?.message || err);
-    return res.status(503).json({
-      message: sendEmail.publicMailErrorMessage(err),
-    });
+  } else {
+    res.status(400).json({ message: "Unable to send email" });
   }
 });
 
